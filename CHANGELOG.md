@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-11-28
+
 - Added an indigo puzzle-piece icon for Java and Kotlin classes annotated directly with Spring's `@Component`. It is the last stereotype checked, so beans with a more specific role keep their existing icon, and look-alikes from other packages still get no stereotype. Follows the **Class stereotype icons** setting.
 
 ## [0.10.0] - 2026-11-27
@@ -136,7 +138,8 @@
 - Established the Symbols-based Java/Kotlin icon provider, checked-in SVG assets, and a minimal Gradle build.
 - Added upstream icon, license, and attribution updates with a check mode and manual CI workflow; included original icon notices under the MIT license.
 
-[Unreleased]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/khopland/idea-emberkai-icons/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/khopland/idea-emberkai-icons/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/khopland/idea-emberkai-icons/compare/v0.7.0...v0.8.0
