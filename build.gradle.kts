@@ -2,9 +2,10 @@ import java.security.MessageDigest
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("org.jetbrains.intellij.platform") version "2.20.1"
     id("org.jetbrains.changelog") version "2.5.0"
 }
@@ -15,6 +16,8 @@ version = providers.gradleProperty("pluginVersion").get()
 kotlin {
     jvmToolchain(21)
     compilerOptions {
+        // Compile against the oldest supported IDE's bundled Kotlin stdlib, not the newer one of the compiler.
+        apiVersion = KotlinVersion.KOTLIN_2_3
         // Platform 261+ interfaces use real JVM default methods, so no DefaultImpls bridges are needed.
         jvmDefault = JvmDefaultMode.NO_COMPATIBILITY
     }
