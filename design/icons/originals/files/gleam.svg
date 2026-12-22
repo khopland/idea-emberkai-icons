@@ -1,4 +1,8 @@
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8 1L10.1 5.6L15 6.2L11.4 9.6L12.4 14.5L8 12L3.6 14.5L4.6 9.6L1 6.2L5.9 5.6Z" fill="pink-500"/>
-<path d="M8 1L10.1 5.6L15 6.2L11.4 9.6L12.4 14.5L8 12Z" fill="pink-700"/>
+<path d="M8 1.75L9.9 5.9L14.25 6.4L11 9.4L11.9 13.75L8 11.6L4.1 13.75L5 9.4L1.75 6.4L6.1 5.9Z" fill="pink-500" stroke="pink-500" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M8 1.75L9.9 5.9L14.25 6.4L11 9.4L11.9 13.75L8 11.6Z" fill="pink-600" stroke="pink-600" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M8 1.2V12.3L7.2 12.1V3Z" fill="pink-500"/>
+<circle cx="6.25" cy="7.5" r="0.85" fill="slate-900"/>
+<circle cx="9.75" cy="7.5" r="0.85" fill="slate-900"/>
+<path d="M7.1 9.2C7.6 9.7 8.4 9.7 8.9 9.2" stroke="slate-900" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
