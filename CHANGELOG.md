@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Redrew the icons that were hard to recognize. Azure Pipelines is a clean rocket, Argo CD an octopus instead of an anchor, Docusaurus a dinosaur instead of a letter-like shape, Gleam has its face, and Bitbucket, Illustrator, OCaml, Zig, and Luau are closer to their logos. The `pipes`, `hooks`, `react`, `router`, `changeset`, `modules`, `middleware`, `tina`, `moon`, and `prisma` folder badges are clearer at 100% scaling.
+- Dark tiles and two-tone marks, such as shell scripts, stylelint, Fortran, sbt, Nx, and Elixir, are a shade lighter on dark themes, where they faded into the background. Pink and red service folders are a shade deeper on light themes.
+- Enlarged file icons that looked small next to the others: Dart, Kubb, Nuxt, Pulumi, Rolldown, shadcn, Slint, Solidity, and Supabase.
+
 ## [0.10.1] - 2026-11-28
 
 - Added an indigo puzzle-piece icon for Java and Kotlin classes annotated directly with Spring's `@Component`. It is the last stereotype checked, so beans with a more specific role keep their existing icon, and look-alikes from other packages still get no stereotype. Follows the **Class stereotype icons** setting.
