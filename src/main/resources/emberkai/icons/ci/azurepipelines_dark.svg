@@ -1,0 +1,9 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(45 8 8) translate(0 0.25)">
+<path d="M6 12H10L8 16Z" fill="#F97316"/>
+<path d="M5 7L2.25 10V13L5 11.5ZM11 7L13.75 10V13L11 11.5Z" fill="#2563EB"/>
+<path d="M8 0C10.25 1.75 11.25 4.25 11.25 7V12H4.75V7C4.75 4.25 5.75 1.75 8 0Z" fill="#60A5FA"/>
+<path d="M8 0C10.25 1.75 11.25 4.25 11.25 7V12H8Z" fill="#2563EB"/>
+<circle cx="8" cy="6" r="1.6" fill="#DBEAFE"/>
+</g>
+</svg>
