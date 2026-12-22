@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-22
+
 - Redrew the icons that were hard to recognize. Azure Pipelines is a clean rocket, Argo CD an octopus instead of an anchor, Docusaurus a dinosaur instead of a letter-like shape, Gleam has its face, and Bitbucket, Illustrator, OCaml, Zig, and Luau are closer to their logos. The `pipes`, `hooks`, `react`, `router`, `changeset`, `modules`, `middleware`, `tina`, `moon`, and `prisma` folder badges are clearer at 100% scaling.
 - Dark tiles and two-tone marks, such as shell scripts, stylelint, Fortran, sbt, Nx, and Elixir, are a shade lighter on dark themes, where they faded into the background. Pink and red service folders are a shade deeper on light themes.
 - Enlarged file icons that looked small next to the others: Dart, Kubb, Nuxt, Pulumi, Rolldown, shadcn, Slint, Solidity, and Supabase.
@@ -142,7 +144,8 @@
 - Established the Symbols-based Java/Kotlin icon provider, checked-in SVG assets, and a minimal Gradle build.
 - Added upstream icon, license, and attribution updates with a check mode and manual CI workflow; included original icon notices under the MIT license.
 
-[Unreleased]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.2...HEAD
+[0.10.2]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/khopland/idea-emberkai-icons/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/khopland/idea-emberkai-icons/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/khopland/idea-emberkai-icons/compare/v0.8.0...v0.9.0
