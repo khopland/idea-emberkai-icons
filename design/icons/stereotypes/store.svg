@@ -1,0 +1,5 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.5 0.5H6.5V2.5H5.5V6.5H1.5V2.5H0.5Z" stroke-linejoin="round" stroke="$halo" stroke-width="3"/>
+<path d="M0.5 0.5H6.5V2.5H5.5V6.5H1.5V2.5H0.5Z" stroke-linejoin="round" fill="emerald-400" stroke="$edge-emerald-400"/>
+<path d="M1 2H6V3H1ZM3 4H4V5H3Z" fill="$badge-ink"/>
+</svg>

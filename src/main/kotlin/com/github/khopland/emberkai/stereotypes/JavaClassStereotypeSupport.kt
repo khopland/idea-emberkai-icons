@@ -83,9 +83,9 @@ internal class JavaStereotypeIconProvider : IconProvider(), DumbAware {
     override fun getIcon(element: PsiElement, flags: Int): Icon? {
         if (element !is PsiClass) return null
         if (!EmberkaiIconsSettings.getInstance().isEnabled(IconRuleCategory.STEREOTYPE_BADGES)) return null
-        val stereotype = ClassStereotypes.badgeFor(element)?.stereotype ?: return null
+        val classIcon = ClassStereotypes.badgeFor(element)?.stereotype?.classIcon ?: return null
         val marked = IconManager.getInstance()
-            .createLayeredIcon(element, stereotype.classIcon, ElementPresentationUtil.getFlags(element, false))
+            .createLayeredIcon(element, classIcon, ElementPresentationUtil.getFlags(element, false))
         return ElementPresentationUtil.addVisibilityIcon(element, flags, marked)
     }
 }

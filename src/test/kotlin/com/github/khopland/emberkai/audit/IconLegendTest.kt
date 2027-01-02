@@ -32,7 +32,8 @@ internal class IconLegendTest : BasePlatformTestCase() {
 
     /**
      * At 7px, color does most of the work, so two stereotypes that share a fill look alike. Test
-     * stereotypes share one hue, told apart by shape, so a test never reads as production code.
+     * stereotypes share one hue, told apart by shape, so a test never reads as production code, and so
+     * do the two kinds of React hook.
      */
     fun testStereotypeGlyphsHaveTheirOwnColors() {
         val fills = ClassStereotype.entries.associateWith { stereotype ->
@@ -43,8 +44,9 @@ internal class IconLegendTest : BasePlatformTestCase() {
         }
         val tests = ClassStereotype.entries.filter { it.name.endsWith("_TEST") }
         assertEquals("Test stereotypes share one hue", 1, tests.map(fills::getValue).toSet().size)
+        val hooks = setOf(ClassStereotype.QUERY_HOOK, ClassStereotype.HOOK)
         val clashes = fills.entries.groupBy({ it.value }, { it.key })
-            .filterValues { it.size > 1 && !tests.containsAll(it) }
+            .filterValues { it.size > 1 && !tests.containsAll(it) && !hooks.containsAll(it) }
         assertTrue("Stereotypes that share a fill: $clashes", clashes.isEmpty())
     }
 

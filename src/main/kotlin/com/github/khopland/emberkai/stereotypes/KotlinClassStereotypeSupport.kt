@@ -114,9 +114,9 @@ internal class KotlinStereotypeIconProvider : IconProvider(), DumbAware {
     override fun getIcon(element: PsiElement, flags: Int): Icon? {
         if (element !is KtClassOrObject && element !is KtFile) return null
         if (!EmberkaiIconsSettings.getInstance().isEnabled(IconRuleCategory.STEREOTYPE_BADGES)) return null
-        val stereotype = ClassStereotypes.badgeFor(element)?.stereotype ?: return null
+        val classIcon = ClassStereotypes.badgeFor(element)?.stereotype?.classIcon ?: return null
         val native = nativeIcon(element, flags) ?: return null
-        return withTypeIcon(native, LayeredIcon.layeredIcon(arrayOf(stereotype.classIcon, KOTLIN_MARK)))
+        return withTypeIcon(native, LayeredIcon.layeredIcon(arrayOf(classIcon, KOTLIN_MARK)))
     }
 
     /** [native] with the type icon at the bottom of its rows and layers replaced by [typeIcon]. */

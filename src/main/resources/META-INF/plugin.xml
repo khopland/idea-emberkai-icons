@@ -20,6 +20,8 @@
           <li>Test classes show what they start: containers, the whole application, or a Spring Boot test slice.</li>
           <li>Next.js and NestJS files, and FastAPI, Flask, Django, Celery, and SQLAlchemy modules, get the same
           roles as a small corner glyph.</li>
+          <li>React files show whether they are a TanStack Router route, a layout, a form, a TanStack Query or
+          custom hook, a store, a context, a design-system wrapper, or a Playwright or Cypress test.</li>
         </ul>
 
         <p><b>Production and problems stand out</b></p>
@@ -40,7 +42,8 @@
         <p><b>View | Emberkai Icons | Lens</b> keeps the files that answer one question in full color and dims the
         rest of the Project view: <b>Production blast radius</b>, <b>Entry points</b>, <b>Infrastructure</b>,
         <b>API contracts</b>, <b>Database migrations</b>, <b>Changed on this branch</b>, <b>Hotspots</b>,
-        <b>Failing tests</b>, <b>Depends on</b> a module, and <b>Owned by</b> any CODEOWNERS owner.
+        <b>Failing tests</b>, <b>Depends on</b> a module, the <b>Vertical slice</b> of one feature from migration to
+        React view, and <b>Owned by</b> any CODEOWNERS owner.
         The same recognition powers <b>Emberkai</b> scopes for Find in Files, inspections, and File Colors.</p>
 
         <p><b>Recognized by content, not just name</b></p>
@@ -204,7 +207,7 @@
             <action id="com.github.khopland.symbols.ToggleStereotypeBadges"
                     class="com.github.khopland.emberkai.ui.ToggleStereotypeBadgesAction"
                     text="Class stereotype icons"
-                    description="Show a role icon in place of the native class icon for controllers, message listeners, scheduled jobs, HTTP clients, services, repositories, configuration, entities, and tests"/>
+                    description="Show a role icon in place of the native class icon for controllers, message listeners, scheduled jobs, HTTP clients, services, repositories, configuration, entities, tests, and React files"/>
             <add-to-group group-id="ViewMenu" anchor="last"/>
         </group>
         <action id="com.github.khopland.symbols.ExplainIcon"
