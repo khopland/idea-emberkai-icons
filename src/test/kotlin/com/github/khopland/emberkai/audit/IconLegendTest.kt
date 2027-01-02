@@ -32,8 +32,8 @@ internal class IconLegendTest : BasePlatformTestCase() {
 
     /**
      * At 7px, color does most of the work, so two stereotypes that share a fill look alike. Test
-     * stereotypes share one hue, told apart by shape, so a test never reads as production code, and so
-     * do the two kinds of React hook.
+     * stereotypes share one hue, told apart by shape, so a test never reads as production code. React
+     * roles that belong together share one too: navigation, hooks, and state.
      */
     fun testStereotypeGlyphsHaveTheirOwnColors() {
         val fills = ClassStereotype.entries.associateWith { stereotype ->
@@ -44,9 +44,14 @@ internal class IconLegendTest : BasePlatformTestCase() {
         }
         val tests = ClassStereotype.entries.filter { it.name.endsWith("_TEST") }
         assertEquals("Test stereotypes share one hue", 1, tests.map(fills::getValue).toSet().size)
-        val hooks = setOf(ClassStereotype.QUERY_HOOK, ClassStereotype.HOOK)
+        val families = listOf(
+            tests,
+            listOf(ClassStereotype.ROUTE, ClassStereotype.LAYOUT),
+            listOf(ClassStereotype.QUERY_HOOK, ClassStereotype.HOOK),
+            listOf(ClassStereotype.STORE, ClassStereotype.CONTEXT),
+        )
         val clashes = fills.entries.groupBy({ it.value }, { it.key })
-            .filterValues { it.size > 1 && !tests.containsAll(it) && !hooks.containsAll(it) }
+            .filterValues { clash -> clash.size > 1 && families.none { it.containsAll(clash) } }
         assertTrue("Stereotypes that share a fill: $clashes", clashes.isEmpty())
     }
 
@@ -60,7 +65,8 @@ internal class IconLegendTest : BasePlatformTestCase() {
     }
 
     private companion object {
-        val FILL = Regex("""fill="([a-z0-9-]+)"""")
+        /** Glyphs made of lines name their color through its outline token, such as `$edge-emerald-400`. */
+        val FILL = Regex("""(?:fill|stroke)="(?:\${'$'}edge-)?([a-z0-9-]+)"""")
         // Possessive quantifiers: a backtracking group per character overflows the stack on long files.
         val CLASS = Regex("""(abstract )?class (\w+)\((?:[^()]++|\([^()]*+\))*+\)\s*:\s*(\w+)\(""")
     }

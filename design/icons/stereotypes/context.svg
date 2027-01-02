@@ -1,4 +1,5 @@
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.5 3.5C0.5 1.6 1.8 0.5 3.5 0.5S6.5 1.6 6.5 3.5H4V6.5H3V3.5Z" stroke-linejoin="round" stroke="$halo" stroke-width="3"/>
-<path d="M0.5 3.5C0.5 1.6 1.8 0.5 3.5 0.5S6.5 1.6 6.5 3.5H4V6.5H3V3.5Z" stroke-linejoin="round" fill="slate-400" stroke="$edge-slate-400"/>
+<path d="M2 0H5V3H4V3.5H6V4H7V7H4V4.5H3V7H0V4H1V3.5H3V3H2Z" stroke-linejoin="round" stroke="$halo" stroke-width="2"/>
+<path d="M2 0H5V3H4V3.5H6V4H7V7H4V4.5H3V7H0V4H1V3.5H3V3H2Z" fill="$edge-yellow-400"/>
+<path d="M3 1H4V2H3ZM1 5H2V6H1ZM5 5H6V6H5Z" fill="$halo"/>
 </svg>
