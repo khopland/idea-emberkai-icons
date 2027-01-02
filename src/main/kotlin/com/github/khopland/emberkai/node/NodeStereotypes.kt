@@ -11,7 +11,8 @@ import com.intellij.openapi.vfs.VirtualFile
 import java.util.Locale
 
 /**
- * The JVM class stereotypes, found in TypeScript and JavaScript. Next.js routes are recognized by
+ * The JVM class stereotypes, found in TypeScript and JavaScript, and the React roles that
+ * [ReactStereotypes] adds. Next.js routes are recognized by
  * where they sit in an app, so no file is read. NestJS, TypeORM, MikroORM, and Mongoose roles come
  * from decorators, which only count when imported from the module that defines them, as written;
  * files are read only in packages that depend on one of those. Where loading from disk is a slow
@@ -61,12 +62,6 @@ internal object NodeStereotypes {
         """\bimplements\s+[^{]*\b(?:CanActivate|PipeTransform|NestInterceptor|ExceptionFilter|NestMiddleware)\b""",
     )
 
-    private val NAMED_IMPORT =
-        Regex("""\bimport\s+(?:type\s+)?(?:[\w$]+\s*,\s*)?\{([^}]*)}\s*from\s*['"]([^'"]+)['"]""")
-    private val NAMESPACE_IMPORT = Regex("""\bimport\s+\*\s+as\s+([\w$]+)\s+from\s*['"]([^'"]+)['"]""")
-    private val REQUIRE = Regex("""\b(?:const|let|var)\s*\{([^}]*)}\s*=\s*require\(\s*['"]([^'"]+)['"]\s*\)""")
-    private val ALIAS = Regex("""\s+as\s+""")
-    private val REQUIRE_ALIAS = Regex("""\s*:\s*""")
     private val DECORATOR = Regex("""@([A-Za-z_$][\w$]*)(?:\.([A-Za-z_$][\w$]*))?\s*\(""")
     private val SOURCE_MATCH = Key.create<FileContentCache.Inspection<StereotypeMatch?>>("emberkai.nodeStereotype")
 
@@ -82,7 +77,12 @@ internal object NodeStereotypes {
         val nodePackage = NodePackages.nearest(file, project)
         val appRoot = NodePackages.nextAppRoot(file, project) ?: nodePackage?.takeIf { "next" in it.dependencies }?.root
         appRoot?.let { root -> nextRoute(file, root)?.let { return it } }
-        if (nodePackage == null || !nodePackage.dependsOnAny(DECORATED_PACKAGES)) return null
+        if (nodePackage == null) return null
+        return decorated(file, nodePackage) ?: ReactStereotypes.match(file, nodePackage)
+    }
+
+    private fun decorated(file: VirtualFile, nodePackage: NodePackage): StereotypeMatch? {
+        if (!nodePackage.dependsOnAny(DECORATED_PACKAGES)) return null
         if (!FileContentCache.mayLoad()) return FileContentCache.peek(file, SOURCE_MATCH)?.value
         return FileContentCache.inspect(file, SOURCE_MATCH, null) { decorated(it, file.nameWithoutExtension) }
     }
@@ -98,7 +98,7 @@ internal object NodeStereotypes {
         }
     }
 
-    /** App Router pages, route handlers, and metadata routes; Pages Router pages and API routes; and middleware. */
+    /** App Router pages, layouts, route handlers, and metadata routes; Pages Router pages and API routes; and middleware. */
     private fun nextRoute(file: VirtualFile, appRoot: VirtualFile): StereotypeMatch? {
         if (file.extension?.lowercase(Locale.ROOT) !in ROUTE_EXTENSIONS) return null
         val relative = VfsUtilCore.getRelativePath(file, appRoot)?.split('/') ?: return null
@@ -119,6 +119,7 @@ internal object NodeStereotypes {
             "app" -> when (name) {
                 "page" -> web("Next.js page")
                 "route" -> web("Next.js route handler")
+                "layout" -> StereotypeMatch(ClassStereotype.LAYOUT, "Next.js layout")
                 in METADATA_ROUTES -> web("Next.js metadata route")
                 in ROOT_METADATA_ROUTES -> if (folders.size == 1) web("Next.js metadata route") else null
                 else -> null
@@ -138,26 +139,12 @@ internal object NodeStereotypes {
     /** The highest-priority decorator whose name, alias, or namespace is imported from a module that defines it. */
     internal fun decorated(source: String, baseName: String = ""): StereotypeMatch? {
         val text = withoutComments(source)
-        val named = HashMap<String, Pair<String, String>>()
-        for (statement in NAMED_IMPORT.findAll(text) + REQUIRE.findAll(text)) {
-            val module = statement.groupValues[2]
-            val separator = if (statement.value.startsWith("import")) ALIAS else REQUIRE_ALIAS
-            for (specifier in statement.groupValues[1].split(',')) {
-                val parts = specifier.trim().removePrefix("type ").split(separator)
-                val imported = parts.first().trim()
-                if (imported.isNotEmpty()) named[parts.last().trim()] = imported to module
-            }
-        }
-        val namespaces = NAMESPACE_IMPORT.findAll(text).associate { it.groupValues[1] to it.groupValues[2] }
-        if (named.isEmpty() && namespaces.isEmpty()) return null
+        val imports = ModuleImports.parse(text)
+        if (imports.isEmpty()) return null
         val plumbing = REQUEST_PLUMBING_SUFFIXES.any { baseName.endsWith(it) } || REQUEST_PLUMBING.containsMatchIn(text)
         return DECORATOR.findAll(text).mapNotNull { usage ->
             val (first, member) = usage.destructured
-            val (imported, module) = if (member.isEmpty()) {
-                named[first] ?: return@mapNotNull null
-            } else {
-                member to (namespaces[first] ?: return@mapNotNull null)
-            }
+            val (imported, module) = imports.resolve(first, member) ?: return@mapNotNull null
             val decorator = DECORATORS[imported] ?: return@mapNotNull null
             if (decorator.modules.none { module == it || module.startsWith("$it/") }) return@mapNotNull null
             if (plumbing && imported == "Injectable") return@mapNotNull null
@@ -182,7 +169,8 @@ internal object NodeStereotypes {
                     if (char == '\\' && next != null) {
                         out.append(next)
                         index++
-                    } else if (char == quote) {
+                    } else if (char == quote || (char == '\n' && quote != '`')) {
+                        // Only template literals span lines; an apostrophe in JSX text ends with its line.
                         quote = null
                     }
                 }

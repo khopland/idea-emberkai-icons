@@ -81,11 +81,13 @@ internal object IconLegend {
             LegendSection(
                 "Class icons: what a class does",
                 "A Java or Kotlin class with a role shows it in place of the native class icon, under the IDE's own marks. Entry points come first.",
-                ClassStereotype.entries.map { LegendEntry(it.classIcon, it.displayName, stereotypeMeaning(it)) },
+                ClassStereotype.entries.mapNotNull { stereotype ->
+                    stereotype.classIcon?.let { LegendEntry(it, stereotype.displayName, stereotypeMeaning(stereotype)) }
+                },
             ),
             LegendSection(
                 "Top-left: what a source file does",
-                "The same roles as a small glyph on TypeScript, JavaScript, and Python file icons.",
+                "The same roles as a small glyph on TypeScript, JavaScript, and Python file icons, and the roles of React files.",
                 badges(BadgeSlot.ROLE, all),
             ),
             LegendSection(
@@ -201,6 +203,15 @@ internal object IconLegend {
         ClassStereotype.APPLICATION_TEST -> "A test that starts the whole application, such as @SpringBootTest."
         ClassStereotype.SLICE_TEST -> "A test that starts part of it, such as @WebMvcTest or @DataJpaTest."
         ClassStereotype.COMPONENT -> "A general Spring bean, such as @Component, with no more specific role."
+        ClassStereotype.LAYOUT -> "Frames the routes inside it, such as a TanStack Router route with an <Outlet />."
+        ClassStereotype.ROUTE -> "A page the browser routes to, such as TanStack Router's createFileRoute."
+        ClassStereotype.FORM -> "Owns a form's state, such as TanStack Form's or React Hook Form's useForm."
+        ClassStereotype.QUERY_HOOK -> "Loads or changes server data, such as a hook around TanStack Query's useQuery."
+        ClassStereotype.HOOK -> "Exports a hook of the project's own, such as useDebounce."
+        ClassStereotype.STORE -> "Holds state on the client, such as a Zustand store, a Redux slice, or a Jotai atom."
+        ClassStereotype.CONTEXT -> "Hands a value to every component below it, with React's createContext."
+        ClassStereotype.DESIGN_SYSTEM -> "Wraps a design-system component and passes its props through."
+        ClassStereotype.E2E_TEST -> "Drives the running application in a browser, with Playwright or Cypress."
     }
 
     private fun environmentName(variant: EnvironmentVariant): String =

@@ -23,8 +23,14 @@ import javax.swing.Icon
  * class plays inside it, so a service with a scheduled method shows the hourglass. Test kinds come
  * last, most expensive first, so a slice that starts containers shows the container. A plain Spring
  * `@Component` comes after all of them: it is the fallback for a bean with no more specific role.
+ * The React roles exist only as glyphs, since no Java or Kotlin class has one.
  */
-internal enum class ClassStereotype(val displayName: String, icon: String, val isEntryPoint: Boolean = false) {
+internal enum class ClassStereotype(
+    val displayName: String,
+    icon: String,
+    val isEntryPoint: Boolean = false,
+    val isReact: Boolean = false,
+) {
     APPLICATION("Spring Boot application", "application", isEntryPoint = true),
     WEB("Web controller", "web", isEntryPoint = true),
     LISTENER("Message listener", "listener", isEntryPoint = true),
@@ -37,13 +43,23 @@ internal enum class ClassStereotype(val displayName: String, icon: String, val i
     CONTAINER_TEST("Testcontainers test", "container-test"),
     APPLICATION_TEST("Full application test", "application-test"),
     SLICE_TEST("Test slice", "slice-test"),
-    COMPONENT("Spring component", "component");
+    COMPONENT("Spring component", "component"),
+    LAYOUT("Layout", "layout", isReact = true),
+    ROUTE("Client route", "route", isEntryPoint = true, isReact = true),
+    FORM("Form", "form", isReact = true),
+    QUERY_HOOK("Query hook", "query-hook", isReact = true),
+    HOOK("Custom hook", "hook", isReact = true),
+    STORE("Client state store", "store", isReact = true),
+    CONTEXT("React context", "context", isReact = true),
+    DESIGN_SYSTEM("Design-system wrapper", "design-system", isReact = true),
+    E2E_TEST("End-to-end test", "e2e-test", isReact = true);
 
     /** The 7px glyph painted over file artwork and folder badges. */
     val icon: Icon = IconLoader.getIcon("/emberkai/icons/stereotypes/$icon.svg", ClassStereotype::class.java)
 
-    /** The full-size icon that takes the place of a class's native type icon. */
-    val classIcon: Icon = IconLoader.getIcon("/emberkai/icons/classes/$icon.svg", ClassStereotype::class.java)
+    /** The full-size icon that takes the place of a class's native type icon; null for React roles. */
+    val classIcon: Icon? =
+        if (isReact) null else IconLoader.getIcon("/emberkai/icons/classes/$icon.svg", ClassStereotype::class.java)
 
     companion object {
         /** Spring Boot test slices, from their Spring Boot 3 packages and the Spring Boot 4 test modules. */
@@ -237,12 +253,15 @@ internal object ClassStereotypes {
      * Whether [file]'s own class is an application, controller, listener, or scheduled job. Ignores
      * the badge setting, like the other scopes. Reads stubs; safe from any thread.
      */
-    fun isEntryPoint(file: VirtualFile, project: Project): Boolean {
-        if (file.extension?.lowercase() !in SOURCE_EXTENSIONS) return false
+    fun isEntryPoint(file: VirtualFile, project: Project): Boolean =
+        fileStereotype(file, project)?.stereotype?.isEntryPoint == true
+
+    /** The stereotype of [file]'s own class, whatever the badge setting. Reads stubs; safe from any thread. */
+    fun fileStereotype(file: VirtualFile, project: Project): StereotypeMatch? {
+        if (file.extension?.lowercase() !in SOURCE_EXTENSIONS) return null
         return runReadActionBlocking {
-            if (project.isDisposed || !file.isValid) return@runReadActionBlocking false
-            val psiFile = PsiManager.getInstance(project).findFile(file) ?: return@runReadActionBlocking false
-            fileStereotype(psiFile)?.stereotype?.isEntryPoint == true
+            if (project.isDisposed || !file.isValid) return@runReadActionBlocking null
+            PsiManager.getInstance(project).findFile(file)?.let(::fileStereotype)
         }
     }
 

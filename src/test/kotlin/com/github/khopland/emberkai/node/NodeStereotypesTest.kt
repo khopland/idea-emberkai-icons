@@ -55,7 +55,7 @@ internal class NodeStereotypesTest : IconProviderTestCase() {
             assertEquals(path, ClassStereotype.WEB to evidence, match?.stereotype to match?.evidence)
         }
         for (path in listOf(
-            "web/app/layout.tsx", "web/app/_components/page.tsx", "web/pages/_app.tsx", "web/app/page.css",
+            "web/app/_components/page.tsx", "web/pages/_app.tsx", "web/app/page.css",
             "web/components/page.tsx", "web/lib/middleware.ts", "web/app/page.d.ts", "web/pages/index.test.tsx",
             "web/pages/index.stories.tsx", "web/pages/index.spec.tsx",
             // Next.js serves robots and manifest only from the root of app/.
@@ -65,6 +65,13 @@ internal class NodeStereotypesTest : IconProviderTestCase() {
         )) {
             assertNull(path, match(file(path, "export {}")))
         }
+    }
+
+    fun testNextJsLayoutsAreLayoutsAndNotEntryPoints() {
+        packageJson("web", """{ "dependencies": { "next": "16.0.0", "react": "19.0.0" } }""")
+        val layout = file("web/app/(shop)/layout.tsx", "export default function Layout({ children }) { return children }")
+        assertEquals(ClassStereotype.LAYOUT to "Next.js layout", match(layout)?.let { it.stereotype to it.evidence })
+        assertFalse(EmberkaiScope.ENTRY_POINTS.contains(layout, project))
     }
 
     fun testNextJsSourceFolderAppsAreRecognized() {

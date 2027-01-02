@@ -1,8 +1,10 @@
 package com.github.khopland.emberkai.core
 
 import com.github.khopland.emberkai.IconProviderTestCase
+import com.github.khopland.emberkai.lens.FeatureName
 import com.github.khopland.emberkai.lens.IconLens
 import com.github.khopland.emberkai.lens.LensSnapshot
+import com.github.khopland.emberkai.lens.VerticalSliceLens
 import com.github.khopland.emberkai.node.StereotypeBadgeIcon
 import com.intellij.openapi.application.WriteAction
 import com.intellij.openapi.application.runReadAction
@@ -41,12 +43,21 @@ internal class IconLookupBudgetTest : IconProviderTestCase() {
             files.any { it.extension == "py" && IconResolver.resolve(it, project) is StereotypeBadgeIcon },
         )
 
+        assertTrue(
+            "The corpus exercises the React stereotype path",
+            files.any { it.name == "useOrders.ts" && IconResolver.resolve(it, project) is StereotypeBadgeIcon },
+        )
+
         val fileCount = files.count { !it.isDirectory }
         val lens = bestOf(LENS_PASSES) {
             runReadAction { LensSnapshot.collect(project, IconLens.PRODUCTION_BLAST_RADIUS) }
         } / fileCount
 
         assertTrue("Lens snapshot averaged ${lens}ns per file, budget ${LENS_BUDGET_NS}ns", lens <= LENS_BUDGET_NS)
+
+        val slice = VerticalSliceLens(FeatureName.of(listOf("orders"))!!)
+        val sliced = bestOf(LENS_PASSES) { runReadAction { LensSnapshot.collect(project, slice) } } / fileCount
+        assertTrue("Vertical slice averaged ${sliced}ns per file, budget ${LENS_BUDGET_NS}ns", sliced <= LENS_BUDGET_NS)
     }
 
     /**
@@ -83,6 +94,12 @@ internal class IconLookupBudgetTest : IconProviderTestCase() {
             add("$node/src/orders.controller.ts", "import { Controller } from '@nestjs/common';\n@Controller('orders')\nexport class Orders {}\n")
             add("$node/src/orders.service.ts", "import { Injectable } from '@nestjs/common';\n@Injectable()\nexport class Orders {}\n")
             for (index in 0 until 10) add("$node/src/model$index.ts", "export interface Model$index { id: string }\n")
+
+            // A TanStack front end: React roles read every source in the package.
+            val react = "apps/react$service"
+            add("$react/package.json", """{ "dependencies": { "react": "19.0.0", "@tanstack/react-query": "5.0.0" } }""")
+            add("$react/src/useOrders.ts", "import { useQuery } from '@tanstack/react-query';\nexport const useOrders = () => useQuery({})\n")
+            for (index in 0 until 10) add("$react/src/Card$index.tsx", "export function Card$index() { return <div>$index</div> }\n")
 
             // A FastAPI service: stereotypes read pyproject.toml and the modules beside it.
             val python = "py/svc$service"

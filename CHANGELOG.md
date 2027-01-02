@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Added React roles to TypeScript and JavaScript files, as top-left glyphs: a cyan map pin for TanStack Router routes, a cyan split frame for layouts (root routes, routes and components that render `<Outlet />`, and Next.js `layout` files), a green check box for forms (TanStack Form, React Hook Form, Formik), a pair of emerald arrows for TanStack Query hooks and shared query options, an emerald fishhook for other custom hooks, a yellow stack of layers for stores (Zustand, Redux, Jotai, Recoil, MobX, Valtio, TanStack Store, XState Store), a yellow tree for React contexts, four purple diamonds for components that wrap a design-system component and pass its props through, and a magenta mouse cursor for Playwright and Cypress end-to-end tests. Routes join the **Entry points** scope and lens. Follows the **Class stereotype icons** setting.
+- Added the **Vertical slice** lens (**View > Emberkai Icons > Lens**): select a file or folder of a feature, such as `OrderController`, `features/orders/`, or the migration that creates `orders`, and the Project view keeps that feature's migrations, entities, repositories, services, controllers, listeners, jobs, DTOs, and tests, and all of its React code, from components and hooks to stores, API clients, and styles, in full color, in every package of the monorepo, and dims the rest. Migrations belong to the features whose tables they create or change.
+
 ## [0.10.2] - 2026-12-22
 
 - Redrew the icons that were hard to recognize. Azure Pipelines is a clean rocket, Argo CD an octopus instead of an anchor, Docusaurus a dinosaur instead of a letter-like shape, Gleam has its face, and Bitbucket, Illustrator, OCaml, Zig, and Luau are closer to their logos. The `pipes`, `hooks`, `react`, `router`, `changeset`, `modules`, `middleware`, `tina`, `moon`, and `prisma` folder badges are clearer at 100% scaling.

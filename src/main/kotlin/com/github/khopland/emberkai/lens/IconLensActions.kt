@@ -18,8 +18,8 @@ import com.intellij.openapi.roots.ProjectFileIndex
 /**
  * View > Emberkai Icons > Lens: one radio-style entry per lens, plus No Lens, Changed on this branch
  * and Hotspots when Git is available, Failing tests when the IDE runs tests, Depends on for the
- * selected module and the one the active lens names, and an Owned by submenu with every owner named
- * in the project's CODEOWNERS file.
+ * selected module and Vertical slice for the selected feature, each also for the one the active lens
+ * names, and an Owned by submenu with every owner named in the project's CODEOWNERS file.
  */
 class IconLensActionGroup : ActionGroup(), DumbAware {
     private val fixed: List<AnAction> = listOf(
@@ -45,10 +45,10 @@ class IconLensActionGroup : ActionGroup(), DumbAware {
             children += Separator.create()
             children += live
         }
-        val moduleLenses = project?.let { moduleDependentsLenses(it, event) }.orEmpty()
-        if (moduleLenses.isNotEmpty()) {
+        val selectionLenses = project?.let { moduleDependentsLenses(it, event) + verticalSliceLenses(it, event) }.orEmpty()
+        if (selectionLenses.isNotEmpty()) {
             children += Separator.create()
-            children += moduleLenses.map(::SelectIconLensAction)
+            children += selectionLenses.map(::SelectIconLensAction)
         }
         val owners = project?.let(::projectOwners).orEmpty()
         if (owners.isNotEmpty()) {
@@ -73,6 +73,13 @@ class IconLensActionGroup : ActionGroup(), DumbAware {
         return listOfNotNull(active, selected?.let { ModuleDependentsLens(it.name) }).distinct()
     }
 
+    /** The lens for the feature the selected file belongs to, and the active slice if it is another feature's. */
+    private fun verticalSliceLenses(project: Project, event: AnActionEvent): List<VerticalSliceLens> {
+        val selected = event.getData(CommonDataKeys.VIRTUAL_FILE)?.takeIf { it.isValid }
+        val active = IconLensService.getIfCreated(project)?.active as? VerticalSliceLens
+        return listOfNotNull(active, selected?.let { VerticalSliceLens.forSelection(it, project) }).distinct()
+    }
+
     private fun projectOwners(project: Project): List<String> {
         val codeOwners = project.guessProjectDir()?.let(CodeOwners::fileAt) ?: return emptyList()
         return CodeOwners.owners(codeOwners).sortedBy { it.lowercase() }
@@ -92,6 +99,9 @@ internal class SelectIconLensAction(private val lens: Lens?) : ToggleAction(
         is OwnerLens -> "Keep files owned by ${lens.owner} in full color and dim the rest of the Project view"
         is ModuleDependentsLens ->
             "Keep files in ${lens.moduleName} and in every module that depends on it in full color " +
+                "and dim the rest of the Project view"
+        is VerticalSliceLens ->
+            "Keep everything from the migrations to the React code and tests of ${lens.feature.label} in full color " +
                 "and dim the rest of the Project view"
         ChangedOnBranchLens ->
             "Keep files changed since this branch left the default branch, including uncommitted ones, " +
